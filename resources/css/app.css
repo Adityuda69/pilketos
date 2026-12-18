@@ -1,9 +1,296 @@
-@import 'tailwindcss';
+@import "fonts.css";
+@import "home-page-animation.css";
+@import "tailwindcss";
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans:
+        "Instrument Sans", ui-sans-serif, system-ui, sans-serif,
+        "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+        "Noto Color Emoji";
+
+    --color-background: #fff4d6;
+    --color-surface: #f9e7b8;
+    --color-primary: #f6d743;
+    --color-secondary: #3a6ea5;
+    --color-accent: #d94f4f;
+    --color-supporting: #5b8c5a;
+    --color-text: #2d2a26;
+    
+ 
+
+    --font-display: "BebasNeue", sans-serif;
+    --font-body: "DMSans", Monaco;
+
+    --border-retro: 3px solid var(--color-text);
+
+    --radius-retro-sm: 4px;
+    --radius-retro-md: 8px;
+
+    --shadow-retro-sm: 3px 3px 0 var(--color-text);
+    --shadow-retro: 6px 6px 0 var(--color-text);
+    --shadow-retro-lg: 8px 8px 0 var(--color-text);
+}
+
+/* Define the scrolling animation */
+
+body {
+    background-color: var(--color-background);
+    color: var(--color-text);
+}
+
+.retro-border {
+    border: var(--border-retro);
+}
+
+.retro-shadow {
+    box-shadow: var(--shadow-retro-lg);
+}
+
+.retro-card {
+    border: var(--border-retro);
+    box-shadow: var(--shadow-retro-lg);
+}
+
+@utility texture-paper {
+    background-color: var(--color-background);
+
+    background-image: radial-gradient(#2d2a26 0.5px, transparent 0.5px);
+
+    background-size: 4px 4px;
+}
+
+@utility texture-halftone {
+    background-image: radial-gradient(var(--color-text) 1px, transparent 1px);
+
+    background-size: 8px 8px;
+}
+
+@media (min-width: 300px) {
+    .marquee-container {
+        filter: drop-shadow(-45px -25px 0px var(--color-accent));
+    }
+}
+
+@media (min-width: 1024px) {
+    .marquee-container {
+        filter: drop-shadow(45px -70px 0px var(--color-accent));
+    }
+}
+
+/* Article rich text */
+
+.article-editor trix-toolbar {
+    border: 3px solid var(--color-text);
+    border-bottom: 0;
+    background-color: var(--color-surface);
+    padding: 0.5rem;
+    box-shadow: 3px 3px 0 var(--color-text);
+}
+
+.article-editor trix-toolbar .trix-button-group {
+    border-color: var(--color-text);
+}
+
+.article-editor trix-editor {
+    min-height: 22rem;
+    border: 3px solid var(--color-text);
+    background-color: var(--color-background);
+    padding: 1rem;
+    box-shadow: 3px 3px 0 var(--color-text);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+.article-editor trix-editor:focus {
+    outline: none;
+}
+
+.article-content {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+.article-content > * + * {
+    margin-top: 1rem;
+}
+
+.article-content h1,
+.article-content h2,
+.article-content h3 {
+    margin-top: 2rem;
+    font-family: var(--font-display);
+    line-height: 1.05;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+.article-content h1 {
+    font-size: 2rem;
+}
+
+.article-content h2 {
+    font-size: 1.65rem;
+}
+
+.article-content h3 {
+    font-size: 1.35rem;
+}
+
+.article-content a {
+    color: var(--color-secondary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.article-content ul,
+.article-content ol {
+    padding-left: 1.5rem;
+}
+
+.article-content ul {
+    list-style: disc;
+}
+
+.article-content ol {
+    list-style: decimal;
+}
+
+.article-content li + li {
+    margin-top: 0.35rem;
+}
+
+.article-content blockquote {
+    border-left: 6px solid var(--color-accent);
+    background-color: var(--color-surface);
+    padding: 0.75rem 1rem;
+    font-weight: 700;
+}
+
+.article-content pre {
+    overflow-x: auto;
+    background-color: var(--color-text);
+    color: var(--color-background);
+    padding: 1rem;
+    font-size: 0.85rem;
+}
+
+.article-content code {
+    background-color: var(--color-surface);
+    padding: 0.1rem 0.35rem;
+    font-size: 0.9em;
+}
+
+.article-content pre code {
+    background: transparent;
+    padding: 0;
+}
+
+.article-content img {
+    max-width: 100%;
+    height: auto;
+    border: 3px solid var(--color-text);
+    box-shadow: 4px 4px 0 var(--color-text);
+}
+
+.article-content video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 3px solid var(--color-text);
+    background: #000;
+    box-shadow: 4px 4px 0 var(--color-text);
+}
+
+.article-content figure {
+    margin: 0;
+}
+
+.article-content .article-image {
+    margin: 0;
+}
+
+.article-content .article-image img {
+    width: 100%;
+}
+
+.article-content .article-image--align-center {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.article-content .article-image--align-right {
+    margin-left: auto;
+    margin-right: 0;
+}
+
+.article-content .article-image--size-25 {
+    width: 25%;
+}
+
+.article-content .article-image--size-50 {
+    width: 50%;
+}
+
+.article-content .article-image--size-75 {
+    width: 75%;
+}
+
+.article-content .article-image--size-100 {
+    width: 100%;
+}
+
+.article-content .article-file {
+    border: 3px solid var(--color-text);
+    background: var(--color-surface);
+    box-shadow: 4px 4px 0 var(--color-text);
+}
+
+.article-content .article-file figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    margin: 0;
+    padding: 0.75rem;
+    opacity: 1;
+}
+
+.article-file__type {
+    border: 2px solid var(--color-text);
+    background: var(--color-primary);
+    padding: 0.1rem 0.4rem;
+    font-size: 0.65rem;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+}
+
+.article-file__name {
+    flex: 1 1 10rem;
+    font-weight: 700;
+    word-break: break-word;
+}
+
+.article-file__size {
+    font-size: 0.75rem;
+    opacity: 0.7;
+}
+
+.article-file__download {
+    font-size: 0.7rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.article-content figcaption {
+    margin-top: 0.35rem;
+    font-size: 0.75rem;
+    opacity: 0.7;
 }
