@@ -39,4 +39,4 @@ Route::prefix('staf')->middleware('auth')->group(function () {
 
     Route::get('/export-kode', [PilketosController::class, 'exportKode'])
         ->name('staf.pilketos.export-kode');
-});
+}); 
